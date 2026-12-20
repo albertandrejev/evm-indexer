@@ -676,8 +676,8 @@ const file_indexer_v1_indexer_proto_rawDesc = "" +
 	"\n" +
 	"GetBalance\x12\x1d.indexer.v1.GetBalanceRequest\x1a\x1e.indexer.v1.GetBalanceResponse\x12K\n" +
 	"\n" +
-	"ListTokens\x12\x1d.indexer.v1.ListTokensRequest\x1a\x1e.indexer.v1.ListTokensResponseB\xa6\x01\n" +
-	"\x0ecom.indexer.v1B\fIndexerProtoP\x01Z=github.com/albertandrejev/go-indexer/gen/indexer/v1;indexerv1\xa2\x02\x03IXX\xaa\x02\n" +
+	"ListTokens\x12\x1d.indexer.v1.ListTokensRequest\x1a\x1e.indexer.v1.ListTokensResponseB\xa7\x01\n" +
+	"\x0ecom.indexer.v1B\fIndexerProtoP\x01Z>github.com/albertandrejev/evm-indexer/gen/indexer/v1;indexerv1\xa2\x02\x03IXX\xaa\x02\n" +
 	"Indexer.V1\xca\x02\n" +
 	"Indexer\\V1\xe2\x02\x16Indexer\\V1\\GPBMetadata\xea\x02\vIndexer::V1b\x06proto3"
 

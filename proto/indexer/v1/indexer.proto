@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package indexer.v1;
+
+enum IndexingState {
+  INDEXING_STATE_UNSPECIFIED = 0;
+  INDEXING_STATE_BACKFILLING = 1;
+  INDEXING_STATE_BUILDING_BALANCES = 2;
+  INDEXING_STATE_LIVE = 3;
+  INDEXING_STATE_FAILED = 4;
+}
+
+message Transfer {
+  string token = 1;
+  string to_address = 2;
+  string from_address = 3;
+  string amount = 4; // minimal token unit
+  uint64 block_number = 5;
+  string transaction_hash = 6;
+  uint32 log_index = 7;
+  string block_hash = 8;
+}
+
+message Token {
+  string address = 1;
+  string name = 2;
+  uint32 decimals = 3;
+  IndexingState indexing_state = 4;
+  uint64 start_block = 5;
+  uint64 target_block = 6;
+  uint64 processed_block = 7;
+}
+
+service IndexerService {
+  rpc ListTransfers(ListTransfersRequest) returns (ListTransfersResponse);
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse);
+  rpc ListTokens(ListTokensRequest) returns (ListTokensResponse);
+}
+
+message ListTransfersRequest {
+  string token = 1;
+  string address = 2;
+  uint32 page_size = 3;
+  // Opaque cursor. Pass next_page_token from the previous response unchanged.
+  // Leave empty to get the first page.
+  string page_token = 4;
+}
+
+message ListTransfersResponse {
+  repeated Transfer transfers = 1;
+  // Opaque cursor. Use it in list transfer page_token, to get next page
+  string next_page_token = 2;
+  uint64 finalized_block = 3;
+}
+
+message GetBalanceRequest {
+  string token = 1;
+  string address = 2;
+  optional uint64 block_number = 3;
+}
+
+message GetBalanceResponse {
+  string token = 1;
+  string address = 2;
+  string balance = 3;
+  uint64 block_number = 4;
+  uint64 finalized_block = 5;
+}
+
+message ListTokensRequest {}
+
+message ListTokensResponse {
+  repeated Token tokens = 1;
+}
